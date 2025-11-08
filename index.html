@@ -1,0 +1,39 @@
+<!-- index.html — POLe Smart Redirect (skip desktop entirely) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get POLe</title>
+  <meta name="apple-itunes-app" content="app-id=6751251712">
+</head>
+<body>
+<script>
+  // Store URLs
+  const IOS_URL = "https://apps.apple.com/us/app/pol-emulator/id6751251712";
+  const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.roolabs.pole";
+
+  // Where to send desktop/laptop users (change if you prefer a different page)
+  const DESKTOP_REDIRECT_URL = "https://dadsdiytx.wordpress.com/";
+
+  // Optional: pass query string for tracking
+  const qs = window.location.search.slice(1);
+  const withPlayReferrer = url => qs ? url + (url.includes("?") ? "&" : "?") + "referrer=" + encodeURIComponent(qs) : url;
+  const withAppleCT = url => qs ? url + (url.includes("?") ? "&" : "?") + "ct=" + encodeURIComponent(qs) : url;
+
+  // Device detection (covers iPadOS desktop UA)
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 2 && /Macintosh/.test(ua));
+
+  // Redirect logic
+  if (isAndroid) {
+    window.location.replace(withPlayReferrer(ANDROID_URL));
+  } else if (isIOS) {
+    window.location.replace(withAppleCT(IOS_URL));
+  } else {
+    window.location.replace(DESKTOP_REDIRECT_URL);
+  }
+</script>
+</body>
+</html>
